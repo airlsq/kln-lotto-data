@@ -1,0 +1,50 @@
+# Put this file in the data repo (airlsq/kln-lotto-data) as .github/workflows/lotto.yml
+# Short, single-shot run every 10 minutes (no long-running loops — the old repo
+# was blocked by GitHub for running 5.5-hour jobs). Extra runs during the
+# 5pm–9pm AWST draw window (09:00–13:00 UTC) every 5 minutes.
+name: Sync Lotterywest results
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+    - cron: "*/5 9-12 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lotto-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch results
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          for i in 1 2 3; do
+            if curl -fsSL --max-time 30 -H "accept: application/json" \
+              -H "user-agent: Mozilla/5.0 (kln-lotto-sync)" \
+              https://www.lotterywest.wa.gov.au/api/games -o /tmp/lotto.json \
+              && python3 -c "import json;d=json.load(open('/tmp/lotto.json'));assert d.get('data')"; then
+              cp /tmp/lotto.json data/lotto.json; break
+            fi
+            sleep 10
+          done
+      - name: Commit if changed
+        run: |
+          if [[ -n "$(git status --porcelain data/lotto.json)" ]]; then
+            git config user.name "lotto-sync-bot"
+            git config user.email "lotto-sync-bot@users.noreply.github.com"
+            git add data/lotto.json
+            git commit -m "chore: refresh lotto data $(date -u +%FT%TZ)"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push
+          else
+            echo "no change"
+          fi
