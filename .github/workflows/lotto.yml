@@ -4,7 +4,7 @@
 # 5pm–9pm AWST draw window (09:00–13:00 UTC) every 5 minutes.
 #
 # Each run also archives every draw it can see into data/history/<gameId>.json,
-# newest first, deduped by draw number, capped at the most recent 200 draws.
+# newest first, deduped by draw number, with no retention limit.
 name: Sync Lotterywest results
 
 on:
@@ -49,7 +49,6 @@ jobs:
           import json, os
           from pathlib import Path
 
-          KEEP = 200
           src = json.load(open("/tmp/lotto.json"))
           games = src.get("data") or {}
           hist = Path("data/history")
@@ -64,16 +63,14 @@ jobs:
               path = hist / f"{gid}.json"
               merged = {}
               if path.exists():
-                  try:
-                      for r in json.load(open(path)):
-                          if isinstance(r, dict) and r.get("draw_num") is not None:
-                              merged[int(r["draw_num"])] = r
-                  except Exception:
-                      merged = {}
+                  # Fail rather than silently discard an unreadable archive.
+                  for r in json.load(open(path)):
+                      if isinstance(r, dict) and r.get("draw_num") is not None:
+                          merged[int(r["draw_num"])] = r
               for r in results:
                   if isinstance(r, dict) and r.get("draw_num") is not None:
                       merged[int(r["draw_num"])] = r
-              newest = sorted(merged, reverse=True)[:KEEP]
+              newest = sorted(merged, reverse=True)
               path.write_text(
                   json.dumps([merged[k] for k in newest], ensure_ascii=False, indent=2)
               )
