@@ -1,5 +1,39 @@
 [
   {
+    "draw_date": "2026-12-25",
+    "division_matrix": [],
+    "divisions": {
+      "1": {
+        "each": 250,
+        "pool": 7000,
+        "wa": 28,
+        "winners": 28
+      },
+      "2": {
+        "each": 80,
+        "pool": 0,
+        "wa": 0,
+        "winners": 0
+      },
+      "3": {
+        "each": 40,
+        "pool": 7000,
+        "wa": 175,
+        "winners": 175
+      }
+    },
+    "draw_num": 10274,
+    "winning_numbers_display": "4, 8, 1",
+    "supplementary_numbers_display": "",
+    "winning_numbers": {
+      "1": "4",
+      "2": "8",
+      "3": "1"
+    },
+    "supplementary_numbers": {},
+    "game": 2116
+  },
+  {
     "draw_date": "2026-12-24",
     "division_matrix": [],
     "divisions": {
