@@ -23,7 +23,38 @@
         0
       ]
     ],
-    "divisions": {},
+    "divisions": {
+      "1": {
+        "each": "0.00",
+        "pool": "0.00",
+        "wa": "0",
+        "winners": "0"
+      },
+      "2": {
+        "each": "6666.00",
+        "pool": "33330.00",
+        "wa": "0",
+        "winners": "5"
+      },
+      "3": {
+        "each": "666.00",
+        "pool": "41292.00",
+        "wa": "22",
+        "winners": "62"
+      },
+      "4": {
+        "each": "66.00",
+        "pool": "40854.00",
+        "wa": "203",
+        "winners": "619"
+      },
+      "5": {
+        "each": "6.60",
+        "pool": "40312.80",
+        "wa": "1841",
+        "winners": "6108"
+      }
+    },
     "draw_num": 4741,
     "winning_numbers_display": "4, 3, 9, 9, 1, 2",
     "supplementary_numbers_display": "",
