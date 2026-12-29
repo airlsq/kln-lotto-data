@@ -1,5 +1,57 @@
 [
   {
+    "draw_date": "2026-12-29",
+    "division_matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "divisions": {},
+    "draw_num": 1715,
+    "winning_numbers_display": "42, 43, 45, 24, 23, 6, 31",
+    "supplementary_numbers_display": "33, 38, 27",
+    "winning_numbers": {
+      "1": "42",
+      "2": "43",
+      "3": "45",
+      "4": "24",
+      "5": "23",
+      "6": "6",
+      "7": "31"
+    },
+    "supplementary_numbers": {
+      "1": "33",
+      "2": "38",
+      "3": "27"
+    },
+    "game": 5130
+  },
+  {
     "draw_date": "2026-12-22",
     "division_matrix": [
       [
